@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+---
+
+<Base title="Not found · Delight Digital">
+  <section class="mx-auto max-w-[88rem] px-6 py-32 md:px-10 md:py-40">
+    <div class="grid grid-cols-12 gap-8">
+      <div class="col-span-12 lg:col-span-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-clay-deep">404 · not found</p>
+        <h1
+          class="mt-6 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.4rem]"
+        >
+          That page is not where it used to be.
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-snug text-ink-soft">
+          Either the URL was typed manually or something we used to link is no longer here. The
+          shortest path back is the homepage.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <CtaButton href="/" variant="primary">Back to the homepage</CtaButton>
+          <CtaButton href="/apply" variant="quiet">Apply for a Fit Call</CtaButton>
+        </div>
+      </div>
+
+      <aside class="col-span-12 self-start lg:col-span-4 lg:pl-4">
+        <div class="border border-hairline-strong bg-paper-deep/60 p-7">
+          <p class="eyebrow text-clay-deep">Where to next</p>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li>
+              <a href="/how-it-works" class="text-ink hover:text-clay-deep">How It Works</a>
+            </li>
+            <li><a href="/offer" class="text-ink hover:text-clay-deep">The Offer</a></li>
+            <li><a href="/proof" class="text-ink hover:text-clay-deep">Proof</a></li>
+            <li><a href="/faq" class="text-ink hover:text-clay-deep">FAQ</a></li>
+            <li><a href="/apply" class="text-ink hover:text-clay-deep">Apply</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

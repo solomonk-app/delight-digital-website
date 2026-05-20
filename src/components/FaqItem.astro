@@ -1,0 +1,33 @@
+---
+interface Props {
+  index: string;
+  question: string;
+}
+const { index, question } = Astro.props;
+---
+
+<details
+  class="group border-b border-hairline py-5 reveal [&[open]>summary>.faq-icon]:rotate-45"
+>
+  <summary
+    class="flex cursor-pointer list-none items-baseline gap-5 outline-none focus-visible:text-clay-deep"
+  >
+    <span class="index-tag w-10 shrink-0 pt-0.5 text-ink-faint">{index}</span>
+    <h3 class="flex-1 text-[1.07rem] font-medium tracking-tight text-ink">
+      {question}
+    </h3>
+    <svg
+      class="faq-icon mt-1 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-linecap="square"></path>
+    </svg>
+  </summary>
+  <div class="ml-[3.75rem] mr-7 mt-4 max-w-prose-measure text-[0.97rem] leading-relaxed text-ink-soft">
+    <slot />
+  </div>
+</details>

@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { proofCases } from '../content/proof.ts';
+
+const whatWeReject = [
+  {
+    title: 'Ideas that sound smart but lack a buyer',
+    body: 'Concepts that are technically interesting but have no signal that anyone is actively trying to solve this problem now.',
+  },
+  {
+    title: 'Wrong-fit offers for the audience',
+    body: 'A product that is plausible in a vacuum but does not match how the creator’s specific audience actually behaves.',
+  },
+  {
+    title: 'Information products in disguise',
+    body: 'Anything that is mostly a course with a different label. We are looking for outcome-shaped offers, not rebranded curriculum.',
+  },
+  {
+    title: 'Brand-misaligned cash grabs',
+    body: 'High-margin ideas that would damage trust on rollout. The audience is the long game.',
+  },
+];
+
+const lookFor = [
+  'Audience expressing a recurring desire in the open.',
+  'A clear before-and-after the audience can picture.',
+  'A format the creator can credibly stand behind.',
+  'Buying intent visible in the audience’s behaviour, not just sentiment.',
+];
+---
+
+<Base
+  title="Proof · Delight Digital"
+  description="Three scenarios Delight Digital is built for, what we look for in an opportunity, and what we reject. Real testimonials swap in as creators want to share publicly."
+>
+  <!-- HERO -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 pt-20 pb-20 md:px-10 md:pt-28 md:pb-24">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 text-ink-soft reveal">
+          <span class="index-tag">Proof</span>
+          <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+          <span class="eyebrow">What this looks like in practice</span>
+        </div>
+        <h1
+          class="mt-7 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.6rem] reveal"
+        >
+          Three patterns we keep seeing. The judgement that picks between them.
+        </h1>
+        <p class="mt-7 text-lg leading-snug text-ink-soft reveal">
+          Specific creator names and revenue numbers stay private until people want to share them
+          publicly. What stays public is the pattern itself, and the reasoning behind what gets
+          built and what does not.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE SCENARIOS -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="01 / 03"
+        eyebrow="Scenarios"
+        title="Three creator situations we are built for."
+      />
+      <div class="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-3">
+        {
+          proofCases.map((c, i) => (
+            <article class="reveal flex flex-col gap-5 border-t border-ink pt-7">
+              <header class="flex items-center justify-between">
+                <span class="index-tag">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-mono text-[0.7rem] uppercase tracking-widest text-clay-deep">
+                  {c.niche}
+                </span>
+              </header>
+              <h3 class="text-xl font-medium leading-tight tracking-tight text-ink md:text-[1.45rem]">
+                {c.title}
+              </h3>
+              <p class="text-[0.97rem] leading-relaxed text-ink-soft">
+                <span class="eyebrow mr-2 text-ink-faint">Context</span>
+                {c.context}
+              </p>
+              <p class="text-[0.97rem] leading-relaxed text-ink">
+                <span class="eyebrow mr-2 text-clay-deep">Outcome</span>
+                {c.outcome}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE LOOK FOR -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-5">
+          <SectionHeading
+            index="02 / 03"
+            eyebrow="Signal review"
+            title="What we look for before we say yes."
+          />
+          <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft reveal">
+            These are the patterns that make an opportunity worth building. Without enough of
+            them, even a great-looking idea ends up sitting in the audience’s open tab.
+          </p>
+        </div>
+        <ul class="col-span-12 divide-y divide-hairline border-y border-hairline lg:col-span-7">
+          {
+            lookFor.map((line, i) => (
+              <li class="reveal flex items-baseline gap-5 py-5">
+                <span class="index-tag">{String(i + 1).padStart(2, '0')}</span>
+                <p class="text-[1rem] leading-snug text-ink">{line}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE REJECT -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="03 / 03"
+        eyebrow="Filter"
+        title="What we reject, and why."
+        subtitle="What we say no to is more telling than what we say yes to. These are the four shapes that get filtered out before they reach the build."
+      />
+      <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          whatWeReject.map((row, i) => (
+            <article class="reveal border border-hairline bg-paper p-7 md:p-8">
+              <header class="flex items-baseline justify-between">
+                <span class="index-tag">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
+                  Reject
+                </span>
+              </header>
+              <h3 class="mt-5 text-xl font-medium tracking-tight text-ink">{row.title}</h3>
+              <p class="mt-3 text-[0.97rem] leading-relaxed text-ink-soft">{row.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="mt-14 reveal">
+        <CtaButton href="/apply" variant="primary" size="lg">
+          See if your audience matches a pattern
+        </CtaButton>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,560 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MechanismDiagram from '../components/MechanismDiagram.astro';
+import BeliefBlock from '../components/BeliefBlock.astro';
+import ProcessStep from '../components/ProcessStep.astro';
+import OfferStackItem from '../components/OfferStackItem.astro';
+import FitColumn from '../components/FitColumn.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { faqs } from '../content/faqs.ts';
+import { proofCases } from '../content/proof.ts';
+import { offerStack } from '../content/offer-stack.ts';
+import { processSteps } from '../content/process.ts';
+
+const homepageFaqs = faqs.filter((f) => f.homepage);
+
+const credibilityPrinciples = [
+  'AI-generated product concepts shaped around your audience’s real buying intent.',
+  'Validation based on demand, fit, and sellability before execution starts.',
+  'Built for creators who already have trust, not creators starting from zero.',
+  'Structured as a shared-win partnership, not a bloated agency engagement.',
+];
+
+const fitGood = [
+  'You already have an audience that trusts you.',
+  'People look to you for guidance, perspective, or solutions.',
+  'You want to monetise through products without building everything yourself.',
+  'You believe AI can create leverage if directed properly.',
+  'You want a partner who thinks strategically and operates behind the scenes.',
+];
+const fitNot = [
+  'You are starting from zero with no audience.',
+  'You want instant passive income with no involvement.',
+  'You only want another course because that is what everyone else is doing.',
+  'You are not open to AI playing a major role in execution.',
+  'You are looking for a generic service provider, not a partnership.',
+];
+
+const mechanismCards = [
+  {
+    index: '01',
+    label: 'Audience signal',
+    body: 'We look at your audience, content, positioning, and buyer intent to see where the monetisation opportunities actually are.',
+  },
+  {
+    index: '02',
+    label: 'AI product engine',
+    body: 'Using Synthesise AI, we generate product concepts tailored to your audience and validate them for demand, fit, and sellability before moving forward.',
+  },
+  {
+    index: '03',
+    label: 'Operator layer',
+    body: 'We shape the offer, direct the build, and help move the product from idea to launchable asset without turning you into the fulfilment machine.',
+  },
+];
+
+const beliefs = [
+  {
+    index: '01',
+    title: 'Belief in the model',
+    lead: 'Old products sold information. The new layer sells transformation.',
+    body: 'Digital Products 2.0 sell better decisions, faster implementation, more relevant outputs, and a clearer path to the result your audience wants. Information is cheap now. Outcome and fit are what people pay for.',
+  },
+  {
+    index: '02',
+    title: 'Belief in yourself',
+    lead: 'You do not need to become a product expert overnight.',
+    body: 'If you already know your audience, have their trust, and can drive attention, the foundation is already built. The missing piece is monetisation architecture, not effort.',
+  },
+  {
+    index: '03',
+    title: 'Belief in us',
+    lead: 'We are not here to dump strategy on you and disappear.',
+    body: 'We sit in the middle. We help shape what gets built, what gets cut, and what actually deserves your name. The selectivity is the point.',
+  },
+  {
+    index: '04',
+    title: 'Belief for your situation',
+    lead: 'Niche, time, and history are not the disqualifier you think they are.',
+    body: 'This can work even if your audience is niche, your time is tight, or your monetisation has felt messy. The point is to find the product fit that matches your audience now, not to force a generic model onto your brand.',
+  },
+];
+---
+
+<Base
+  title="Delight Digital · Premium digital products for creators ready to scale what they know"
+  description="Delight Digital helps creators turn expertise and audience trust into AI-powered digital products that feel useful, polished, and built for leverage."
+  showStickyCta
+>
+  {/* ─────────────── SECTION 01 · HERO ─────────────── */}
+  <section
+    id="hero"
+    class="relative border-b border-hairline"
+  >
+    <div class="mx-auto max-w-[88rem] px-6 pt-16 pb-24 md:px-10 md:pt-24 md:pb-28">
+      <div class="grid grid-cols-12 gap-x-8 gap-y-12">
+        <div class="col-span-12 lg:col-span-6">
+          <div class="flex items-center gap-3 text-ink-soft reveal">
+            <span class="index-tag">01 / 11</span>
+            <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+            <span class="eyebrow">Built with taste · Scaled with systems</span>
+          </div>
+
+          <h1
+            class="mt-7 text-display font-light leading-display tracking-tightest text-ink reveal"
+          >
+            <span class="relative inline-block">
+              Premium<span
+                class="absolute inset-x-0 -bottom-1 block h-[3px] bg-clay"
+                aria-hidden="true"></span>
+            </span>
+            digital products for creators
+            <span class="block text-ink-soft">ready to scale what they know.</span>
+          </h1>
+
+          <p
+            class="mt-8 max-w-xl text-lg leading-snug text-ink-soft reveal"
+          >
+            Delight Digital helps creators turn expertise and audience trust into AI-powered
+            digital products that feel useful, polished, and built for leverage.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4 reveal">
+            <CtaButton href="/apply" variant="primary" size="lg">
+              Apply for a Fit Call
+            </CtaButton>
+            <CtaButton href="/how-it-works" variant="quiet" size="lg">
+              See how it works
+            </CtaButton>
+          </div>
+
+          <p
+            class="mt-7 max-w-md text-sm leading-relaxed text-ink-faint reveal"
+          >
+            For creators with an audience, consistent attention, and real expertise worth
+            packaging. We do not run a course, an agency, or a service retainer.
+          </p>
+
+          <ul
+            class="mt-10 grid grid-cols-1 gap-x-8 gap-y-3 max-w-xl text-sm text-ink-soft sm:grid-cols-2 reveal"
+          >
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-faint">·01</span>
+              <span>Turn knowledge into assets.</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-faint">·02</span>
+              <span>Build with AI, without sounding artificial.</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-faint">·03</span>
+              <span>Monetise with more leverage.</span>
+            </li>
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-ink-faint">·04</span>
+              <span>Voice and standards stay intact.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-span-12 lg:col-span-6 lg:pl-4 reveal">
+          <MechanismDiagram />
+          <p
+            class="mt-4 max-w-md font-mono text-[0.66rem] uppercase tracking-widest text-ink-faint"
+          >
+            Fig. 01 · The mechanism · creator → operator + AI → outcome
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 02 · CREDIBILITY STRIP ─────────────── */}
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-14 md:px-10 md:py-16">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <span class="index-tag">02 / 11</span>
+          <p
+            class="mt-3 text-xl font-light leading-snug tracking-tight text-ink md:text-2xl reveal"
+          >
+            Not another <span class="italic font-normal">“let’s throw up a course”</span> play.
+          </p>
+        </div>
+        <ul class="col-span-12 grid grid-cols-1 gap-x-8 gap-y-6 lg:col-span-8 sm:grid-cols-2">
+          {
+            credibilityPrinciples.map((principle, i) => (
+              <li class="reveal flex gap-4 border-t border-hairline pt-5">
+                <span class="index-tag pt-0.5">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p class="text-[0.95rem] leading-snug text-ink">{principle}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 03 · PROBLEM AGITATION ─────────────── */}
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="03 / 11"
+        eyebrow="The problem"
+        title="You already did the hard part: building attention."
+        subtitle="Attention alone no longer prints money. In 2026, information is cheap. Your audience does not want more content. They want outcomes, speed, personalisation, and momentum."
+      />
+
+      <div class="mt-16 grid grid-cols-12 gap-8 lg:gap-12">
+        <div class="col-span-12 lg:col-span-7">
+          <h3 class="eyebrow">What stalls</h3>
+          <ul class="mt-5 space-y-5 text-ink">
+            {
+              [
+                'You know your audience could buy something, but you are unsure what.',
+                'You do not want to spend months building the wrong product.',
+                'You are too visible to put out low-quality offers.',
+                'You do not have time to become an AI operator, product strategist, and delivery team.',
+                'You want monetisation that fits your brand, not random cash grabs.',
+              ].map((line, i) => (
+                <li class="reveal flex items-baseline gap-5 border-b border-hairline pb-5">
+                  <span class="font-mono text-xs text-ink-faint">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p class="text-[1.05rem] leading-snug">{line}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <aside class="col-span-12 self-start border border-hairline bg-paper-deep/60 p-7 lg:col-span-5 lg:p-10 reveal">
+          <p class="eyebrow text-clay-deep">Why now</p>
+          <p class="mt-4 text-lg leading-snug text-ink">
+            A lot of creators are sitting on real trust, real reach, and real demand. The
+            monetisation layer is what is stuck in an older model.
+          </p>
+          <div class="mt-8 grid grid-cols-2 gap-3 font-mono text-xs">
+            <p class="border border-hairline-strong p-3 text-ink-soft">
+              <span class="block text-ink-faint">Old</span>
+              Sell information
+            </p>
+            <p class="border border-clay-deep/40 bg-clay-tint p-3 text-clay-deep">
+              <span class="block opacity-70">New</span>
+              Deliver transformation
+            </p>
+          </div>
+          <p class="mt-6 text-sm leading-snug text-ink-soft">
+            If you have an audience but no product engine, you do not have a monetisation system.
+            You have untapped demand.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 04 · MECHANISM ─────────────── */}
+  <section id="mechanism" class="border-b border-hairline bg-paper-deep/40">
+    <div data-sticky-trigger class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="04 / 11"
+        eyebrow="The internal method"
+        title="Powered by the Shadow Operator system."
+        subtitle="Delight Digital is the brand creators see. Shadow Operator is the operating model behind it: a creator-led, AI-supported method that turns expertise into scalable assets without the chaos of building it all yourself."
+      />
+
+      <p class="mt-12 max-w-3xl text-base leading-relaxed text-ink reveal">
+        You already have the one thing most people never get: <span class="font-medium"
+          >attention from the right people</span
+        >. Instead of handing you a generic playbook or asking you to build everything yourself,
+        the Shadow Operator method runs in the middle.
+      </p>
+
+      <div class="mt-16 grid grid-cols-12 gap-6">
+        {
+          mechanismCards.map((card, i) => (
+            <article
+              class:list={[
+                'reveal col-span-12 border p-7 md:col-span-4 md:p-8',
+                i === 1 ? 'border-clay-deep/40 bg-clay-tint/40' : 'border-hairline bg-paper',
+              ]}
+            >
+              <span
+                class:list={[
+                  'index-tag',
+                  i === 1 && 'text-clay-deep',
+                ]}
+              >
+                {card.index}
+              </span>
+              <h3 class="mt-6 text-xl font-medium tracking-tight text-ink md:text-2xl">
+                {card.label}
+              </h3>
+              <p class="mt-3 text-[0.97rem] leading-relaxed text-ink-soft">{card.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p
+        class="mt-14 max-w-2xl text-lg italic font-light leading-snug text-ink reveal"
+      >
+        You do not need to have the perfect idea. You need the right model.
+      </p>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 05 · BELIEFS ─────────────── */}
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="05 / 11"
+        eyebrow="What creators believe by the time they say yes"
+        title="Why creators say yes to this model"
+        size="lg"
+      />
+
+      <div class="mt-14 divide-y divide-hairline border-y border-hairline">
+        {
+          beliefs.map((b) => (
+            <BeliefBlock index={b.index} title={b.title} lead={b.lead}>
+              <p>{b.body}</p>
+            </BeliefBlock>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 06 · OFFER STACK ─────────────── */}
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <SectionHeading
+            index="06 / 11"
+            eyebrow="What is included"
+            title="The Delight Digital partnership."
+          />
+          <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft reveal">
+            Built for creators who want a serious monetisation partner behind the scenes, not
+            more theory, more dashboards, or more content homework.
+          </p>
+          <aside
+            class="mt-10 border border-hairline-strong p-5 text-sm leading-snug text-ink reveal"
+          >
+            <p class="eyebrow text-clay-deep">Best fit</p>
+            <p class="mt-2">
+              Creators with audience trust already in place who want monetisation, not another
+              project to manage.
+            </p>
+          </aside>
+        </div>
+
+        <div class="col-span-12 lg:col-span-8">
+          <div class="divide-y divide-hairline border-y border-hairline">
+            {
+              offerStack.map((item, i) => (
+                <OfferStackItem
+                  index={String(i + 1).padStart(2, '0')}
+                  title={item.title}
+                >
+                  {item.detail}
+                </OfferStackItem>
+              ))
+            }
+          </div>
+
+          <div class="mt-10 reveal">
+            <CtaButton href="/apply" variant="primary" size="lg">
+              Apply for a Delight Digital Fit Call
+            </CtaButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 07 · PROCESS ─────────────── */}
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="07 / 11"
+        eyebrow="From audience to offer"
+        title="A clear, low-chaos process."
+        subtitle="You are not expected to vanish into a six-month build cycle. The goal is to move from audience insight to launchable offer with leverage."
+      />
+
+      <div class="mt-14 divide-y divide-hairline border-y border-hairline">
+        {
+          processSteps.map((step, i) => (
+            <ProcessStep
+              index={String(i + 1).padStart(2, '0')}
+              step={step.step}
+              title={step.title}
+              duration={step.duration}
+            >
+              {step.body}
+            </ProcessStep>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 08 · PROOF ─────────────── */}
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="08 / 11"
+        eyebrow="What this looks like in practice"
+        title="Three scenarios we keep seeing."
+        subtitle="Specific patterns Delight Digital is built for. Real names and numbers stay private until creators want to share them publicly."
+      />
+
+      <div class="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-3">
+        {
+          proofCases.map((c, i) => (
+            <article class="reveal flex flex-col gap-5 border-t border-ink pt-7">
+              <header class="flex items-center justify-between">
+                <span class="index-tag">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-mono text-[0.7rem] uppercase tracking-widest text-clay-deep">
+                  {c.niche}
+                </span>
+              </header>
+              <h3 class="text-xl font-medium leading-tight tracking-tight text-ink md:text-[1.45rem]">
+                {c.title}
+              </h3>
+              <p class="text-[0.97rem] leading-relaxed text-ink-soft">{c.context}</p>
+              <p class="text-[0.97rem] leading-relaxed text-ink">
+                <span class="eyebrow mr-2 text-clay-deep">Outcome</span>
+                {c.outcome}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 09 · QUALIFICATION ─────────────── */}
+  <section id="qualification" class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <SectionHeading
+        index="09 / 11"
+        eyebrow="Self-select"
+        title="Who Delight Digital is for."
+        subtitle="The qualification is a fit filter, not a hurdle. You do not need a massive audience. You do need real trust, signal, and a monetisation opportunity worth building around."
+      />
+
+      <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <FitColumn variant="fit" title="Likely a fit" items={fitGood} />
+        <FitColumn variant="not" title="Probably not a fit" items={fitNot} />
+      </div>
+
+      <div class="mt-12 flex justify-start reveal">
+        <CtaButton href="/apply" variant="primary" size="lg">
+          Check if you’re a fit
+        </CtaButton>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 10 · FAQ ─────────────── */}
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <SectionHeading
+            index="10 / 11"
+            eyebrow="Questions"
+            title="Practical answers."
+          />
+          <p class="mt-6 max-w-sm text-base leading-relaxed text-ink-soft reveal">
+            If something below does not get covered, bring it up on the Fit Call. Specific
+            audiences raise specific questions.
+          </p>
+          <a
+            href="/faq"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-clay-deep hover:text-clay reveal"
+          >
+            See the full FAQ
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" stroke-linecap="square"
+              ></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="col-span-12 border-t border-hairline lg:col-span-8">
+          {
+            homepageFaqs.map((faq, i) => (
+              <FaqItem index={String(i + 1).padStart(2, '0')} question={faq.question}>
+                <p>{faq.answer}</p>
+              </FaqItem>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ─────────────── SECTION 11 · FINAL CTA ─────────────── */}
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-[88rem] px-6 py-28 md:px-10 md:py-40">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-8">
+          <span class="index-tag">11 / 11</span>
+          <h2
+            class="mt-6 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.4rem] reveal"
+          >
+            Your audience is already an asset.
+            <span class="text-ink-soft"
+              >The question is whether you have the right product engine behind it.</span
+            >
+          </h2>
+          <p class="mt-8 max-w-xl text-lg leading-snug text-ink-soft reveal">
+            If you already have trust, attention, and demand signals, you do not need more
+            content ideas. You need a smarter path from audience to revenue.
+          </p>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-soft reveal">
+            Delight Digital is built for creators who want to monetise seriously, without
+            turning themselves into full-time builders.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-5 reveal">
+            <CtaButton href="/apply" variant="primary" size="lg">
+              Apply for a Delight Digital Fit Call
+            </CtaButton>
+            <p class="max-w-sm text-sm leading-snug text-ink-faint">
+              We’ll look at your audience, your current monetisation, and whether there’s a real
+              product opportunity worth pursuing.
+            </p>
+          </div>
+        </div>
+
+        <aside class="col-span-12 self-start lg:col-span-4">
+          <div class="border border-hairline-strong bg-paper-deep/60 p-8 reveal">
+            <p class="eyebrow text-clay-deep">Operator triangle</p>
+            <ul class="mt-6 space-y-4">
+              {
+                ['Creator-led', 'AI-powered', 'Operator-run'].map((tag, i) => (
+                  <li class="flex items-baseline justify-between border-b border-hairline pb-3 last:border-0">
+                    <span class="font-mono text-xs text-ink-faint">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-sm font-medium tracking-tight text-ink">{tag}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

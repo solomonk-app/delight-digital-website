@@ -1,0 +1,250 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MechanismDiagram from '../components/MechanismDiagram.astro';
+import ProcessStep from '../components/ProcessStep.astro';
+import { processSteps } from '../content/process.ts';
+
+const triangle = [
+  {
+    index: '01',
+    title: 'The Creator',
+    body: 'Brings audience trust, niche signal, distribution, and editorial judgement. The one part of the system AI cannot synthesise.',
+    detail: 'Knows what the audience actually responds to, and what they will not put up with.',
+  },
+  {
+    index: '02',
+    title: 'Synthesise AI',
+    body: 'Generates ten tailored product directions per round and accelerates research, structuring, drafting, and packaging.',
+    detail: 'Handles a large portion of the heavy lifting that used to require a whole team.',
+  },
+  {
+    index: '03',
+    title: 'The Operator',
+    body: 'Picks what to build, validates demand, shapes the offer, coordinates production, and ties the system together.',
+    detail: 'Sits in the middle so the creator stays the creator and the AI stays the tool.',
+  },
+];
+
+const ideationFlow = [
+  'Audience signal review: content themes, comments, observed buying intent, monetisation gaps.',
+  'Synthesise AI generates ten product directions tailored to that signal, not generic templates.',
+  'Demand check: is anyone signalling they would pay for this outcome.',
+  'Fit check: does this match the creator’s voice, audience, and existing positioning.',
+  'Sellability check: can it be priced, packaged, and described in one sentence the audience would repeat.',
+  'Selection: the strongest direction becomes the build, the others stay on record.',
+];
+
+const buildFlow = [
+  'Offer shape: promise, structure, positioning, pricing.',
+  'Product architecture: toolkit, guided system, AI-enhanced resource, implementation asset, or hybrid.',
+  'AI-assisted production: research synthesis, drafts, assets, sequences.',
+  'Operator quality pass: brand voice, edge cases, what to remove, what to add.',
+  'Launch readiness: rollout path, messaging, content angles.',
+];
+---
+
+<Base
+  title="How It Works · Delight Digital"
+  description="The Shadow Operator method in detail. How Delight Digital combines creator audience, AI execution, and operator judgment into validated digital products."
+>
+  <!-- HERO -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 pt-20 pb-20 md:px-10 md:pt-28 md:pb-24">
+      <div class="grid grid-cols-12 gap-x-8 gap-y-12">
+        <div class="col-span-12 lg:col-span-6">
+          <div class="flex items-center gap-3 text-ink-soft reveal">
+            <span class="index-tag">How it works</span>
+            <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+            <span class="eyebrow">The mechanism</span>
+          </div>
+          <h1
+            class="mt-7 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.6rem] reveal"
+          >
+            A practical breakdown of how audience trust becomes monetisable digital products.
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-snug text-ink-soft reveal">
+            This page goes deeper than the homepage. If you are reading it, you probably want to
+            know exactly what we do, where AI fits, and what stays on you.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4 reveal">
+            <CtaButton href="/apply" variant="primary">Apply for a Fit Call</CtaButton>
+            <CtaButton href="/offer" variant="quiet">See the offer stack</CtaButton>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-6 lg:pl-2 reveal">
+          <MechanismDiagram />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY THIS MODEL NOW -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="01 / 05"
+        eyebrow="Why this model now"
+        title="Information was the old product. The new product is leverage."
+      />
+      <div class="mt-12 grid grid-cols-12 gap-8 max-w-[80rem]">
+        <p class="col-span-12 max-w-prose-measure text-base leading-relaxed text-ink lg:col-span-7 reveal">
+          For most of the past decade, the dominant creator monetisation play was an information
+          product: a course, a PDF, a template pack. It worked because information was scarce
+          enough that audiences would pay for someone’s synthesis of it.
+        </p>
+        <p class="col-span-12 max-w-prose-measure text-base leading-relaxed text-ink-soft lg:col-span-7 lg:col-start-6 reveal">
+          That market is now saturated, AI can produce the synthesis cheaply, and audiences have
+          stopped finishing courses. What still has value is a product that delivers an outcome
+          quickly, fits the audience’s actual situation, and removes work. That is what we build.
+        </p>
+      </div>
+      <div class="mt-12 grid grid-cols-2 gap-3 max-w-md font-mono text-xs reveal">
+        <div class="border border-hairline-strong p-4 text-ink-soft">
+          <p class="text-ink-faint">Old</p>
+          <p class="mt-1">Sell information</p>
+        </div>
+        <div class="border border-clay-deep/40 bg-clay-tint p-4 text-clay-deep">
+          <p class="opacity-70">New</p>
+          <p class="mt-1">Deliver transformation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE TRIANGLE -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="02 / 05"
+        eyebrow="The triangle"
+        title="Three sides, no overlap."
+        subtitle="Each part of the system does what only that part can do. That is what makes it efficient instead of bloated."
+      />
+      <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          triangle.map((node, i) => (
+            <article
+              class:list={[
+                'reveal flex flex-col gap-5 border p-7 md:p-8',
+                i === 2 ? 'border-clay-deep/40 bg-clay-tint/40' : 'border-hairline bg-paper',
+              ]}
+            >
+              <header class="flex items-baseline justify-between">
+                <span class:list={['index-tag', i === 2 && 'text-clay-deep']}>{node.index}</span>
+                <span class="font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
+                  Layer
+                </span>
+              </header>
+              <h3 class="text-xl font-medium tracking-tight text-ink md:text-2xl">{node.title}</h3>
+              <p class="text-[0.97rem] leading-relaxed text-ink-soft">{node.body}</p>
+              <p class="border-t border-hairline pt-4 text-sm leading-snug text-ink">
+                {node.detail}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEATION FLOW -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <SectionHeading
+            index="03 / 05"
+            eyebrow="Idea generation"
+            title="How a product opportunity gets surfaced."
+          />
+          <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft reveal">
+            Synthesise AI is the system that produces directions. The discipline around it is what
+            keeps us from generating ten random ideas and calling it a product strategy.
+          </p>
+        </div>
+        <ol class="col-span-12 divide-y divide-hairline border-y border-hairline lg:col-span-8">
+          {
+            ideationFlow.map((step, i) => (
+              <li class="reveal grid grid-cols-12 items-baseline gap-5 py-5">
+                <span class="col-span-2 index-tag md:col-span-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p class="col-span-10 text-[1rem] leading-snug text-ink md:col-span-11">{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD + LAUNCH -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="04 / 05"
+        eyebrow="Build and launch"
+        title="From selected direction to launchable asset."
+        subtitle="AI carries the production weight. The operator carries the judgement. The creator approves what bears their name."
+      />
+      <div class="mt-14 grid grid-cols-12 gap-8">
+        <ol class="col-span-12 divide-y divide-hairline border-y border-hairline lg:col-span-7">
+          {
+            buildFlow.map((step, i) => (
+              <li class="reveal grid grid-cols-12 items-baseline gap-5 py-5">
+                <span class="col-span-2 index-tag md:col-span-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p class="col-span-10 text-[1rem] leading-snug text-ink md:col-span-11">{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <aside class="col-span-12 self-start border border-hairline-strong p-7 text-sm leading-snug text-ink lg:col-span-5 reveal">
+          <p class="eyebrow text-clay-deep">Expected involvement</p>
+          <p class="mt-3 text-[0.97rem] text-ink-soft">
+            You stay involved for direction, brand alignment, and final calls. You do not stay
+            involved for production work, asset chasing, or output editing.
+          </p>
+          <p class="mt-4 text-[0.97rem] text-ink-soft">
+            Time commitment is usually two to four hours per week during the active build window,
+            front-loaded around the diagnose and select phases.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL PROCESS RECAP -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="05 / 05"
+        eyebrow="End to end"
+        title="The four-step engagement."
+      />
+      <div class="mt-14 divide-y divide-hairline border-y border-hairline">
+        {
+          processSteps.map((step, i) => (
+            <ProcessStep
+              index={String(i + 1).padStart(2, '0')}
+              step={step.step}
+              title={step.title}
+              duration={step.duration}
+            >
+              {step.body}
+            </ProcessStep>
+          ))
+        }
+      </div>
+      <div class="mt-12 reveal">
+        <CtaButton href="/apply" variant="primary" size="lg">
+          Apply for a Fit Call
+        </CtaButton>
+      </div>
+    </div>
+  </section>
+</Base>

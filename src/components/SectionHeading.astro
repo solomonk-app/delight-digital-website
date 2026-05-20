@@ -1,0 +1,60 @@
+---
+interface Props {
+  index?: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  subtitle,
+  align = 'left',
+  size = 'md',
+  class: extraClass = '',
+} = Astro.props;
+
+const titleSize = size === 'lg' ? 'text-4xl md:text-[3.4rem]' : 'text-3xl md:text-[2.4rem]';
+const alignment = align === 'center' ? 'mx-auto text-center items-center' : 'items-start';
+---
+
+<header class:list={['flex flex-col gap-4 reveal', alignment, extraClass]}>
+  {
+    (index || eyebrow) && (
+      <div class="flex items-center gap-4 text-ink-soft">
+        {index && <span class="index-tag">{index}</span>}
+        {index && eyebrow && (
+          <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true" />
+        )}
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      </div>
+    )
+  }
+  <h2
+    class:list={[
+      'font-light tracking-tight text-ink',
+      titleSize,
+      'leading-tight max-w-3xl',
+      align === 'center' && 'mx-auto',
+    ]}
+  >
+    <slot name="title">{title}</slot>
+  </h2>
+  {
+    subtitle && (
+      <p
+        class:list={[
+          'max-w-2xl text-lg leading-snug text-ink-soft',
+          align === 'center' && 'mx-auto',
+        ]}
+      >
+        {subtitle}
+      </p>
+    )
+  }
+</header>

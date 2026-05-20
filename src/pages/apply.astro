@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import CalEmbed from '../components/CalEmbed.astro';
+
+const beforeCall = [
+  'A sense of your audience size, where they live, and what they tend to respond to.',
+  'A note on what you have monetised before, and how that went.',
+  'A rough read on time and bandwidth you have available over the next 6–10 weeks.',
+  'Any specific product ideas you have already considered, including ones you ruled out.',
+];
+
+const afterCall = [
+  {
+    label: 'On the call',
+    detail: 'About 30 minutes. We look at your audience signal, your current monetisation, and whether the opportunity is real.',
+  },
+  {
+    label: 'After the call',
+    detail: 'If there is a fit, we share what the engagement would look like for your specific situation. If there is not, we tell you that too.',
+  },
+  {
+    label: 'No call hard-sell',
+    detail: 'We do not run a chase sequence. If the timing is wrong now, the door stays open for later.',
+  },
+];
+---
+
+<Base
+  title="Apply · Delight Digital"
+  description="Book a Delight Digital Fit Call. We will look at your audience, your current monetisation, and whether there is a real product opportunity worth pursuing."
+>
+  <!-- HERO -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 pt-20 pb-16 md:px-10 md:pt-28 md:pb-20">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-7">
+          <div class="flex items-center gap-3 text-ink-soft reveal">
+            <span class="index-tag">Apply</span>
+            <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+            <span class="eyebrow">Book a Delight Digital Fit Call</span>
+          </div>
+          <h1
+            class="mt-7 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.4rem] reveal"
+          >
+            Thirty minutes to see if your audience matches the model.
+          </h1>
+          <p class="mt-7 max-w-2xl text-lg leading-snug text-ink-soft reveal">
+            We will look at your audience, your current monetisation, and whether there is a real
+            product opportunity worth pursuing. If there is, we map the next step together.
+          </p>
+        </div>
+
+        <aside class="col-span-12 lg:col-span-5 lg:pl-4">
+          <div class="border border-hairline-strong bg-paper-deep/60 p-7 reveal">
+            <p class="eyebrow text-clay-deep">Best fit</p>
+            <p class="mt-3 text-[0.97rem] leading-relaxed text-ink">
+              You have an audience with trust, you are stuck on monetisation, and you would rather
+              find the right product than build the wrong one yourself.
+            </p>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink-soft">
+              You do not need a massive audience. You do need real signal, real attention, and a
+              monetisation opportunity worth building around.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-20 md:px-10 md:py-24">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <span class="index-tag">01 / 02</span>
+          <h2 class="mt-4 text-2xl font-medium tracking-tight text-ink md:text-3xl reveal">
+            Pick a time.
+          </h2>
+          <p class="mt-4 max-w-sm text-[0.97rem] leading-relaxed text-ink-soft reveal">
+            Select a slot below. You will get a confirmation email with a calendar invite and a
+            short pre-call note covering what to bring.
+          </p>
+
+          <div class="mt-8 reveal">
+            <p class="eyebrow text-ink-soft">What to have in mind</p>
+            <ul class="mt-4 space-y-3 text-sm leading-snug text-ink">
+              {
+                beforeCall.map((line, i) => (
+                  <li class="flex items-baseline gap-3">
+                    <span class="font-mono text-xs text-ink-faint">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span>{line}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-8">
+          <CalEmbed calLink="solomon-digital/30min" namespace="fit-call" />
+          <p class="mt-3 font-mono text-[0.66rem] uppercase tracking-widest text-ink-faint">
+            Scheduler powered by Cal.com · 30-minute Fit Call
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT HAPPENS -->
+  <section>
+    <div class="mx-auto max-w-[88rem] px-6 py-20 md:px-10 md:py-24">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-4">
+          <span class="index-tag">02 / 02</span>
+          <h2 class="mt-4 text-2xl font-medium tracking-tight text-ink md:text-3xl reveal">
+            What happens next.
+          </h2>
+        </div>
+        <div class="col-span-12 lg:col-span-8">
+          <div class="divide-y divide-hairline border-y border-hairline">
+            {
+              afterCall.map((row, i) => (
+                <div class="reveal grid grid-cols-12 items-baseline gap-5 py-6">
+                  <span class="col-span-12 index-tag md:col-span-3">
+                    {String(i + 1).padStart(2, '0')} · {row.label}
+                  </span>
+                  <p class="col-span-12 max-w-prose-measure text-[0.97rem] leading-relaxed text-ink md:col-span-9">
+                    {row.detail}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

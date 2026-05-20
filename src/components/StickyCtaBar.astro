@@ -1,0 +1,55 @@
+---
+// Appears after the mechanism section on long pages.
+// Hides on /apply by checking the current path.
+const path = Astro.url.pathname;
+const hidden = path.startsWith('/apply');
+---
+
+{
+  !hidden && (
+    <div
+      id="sticky-cta-bar"
+      class="pointer-events-none fixed inset-x-0 bottom-0 z-20 translate-y-full opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 data-[visible=true]:pointer-events-auto"
+      data-visible="false"
+    >
+      <div class="mx-auto max-w-[88rem] px-4 pb-4 md:px-10 md:pb-6">
+        <div class="flex flex-col gap-3 rounded-sm border border-hairline bg-paper/95 px-5 py-3 shadow-[0_-1px_0_oklch(86%_0.005_60)] backdrop-blur-md md:flex-row md:items-center md:justify-between">
+          <p class="text-sm text-ink-soft">
+            <span class="font-medium text-ink">Have an audience but no product engine?</span>{' '}
+            See if Delight Digital fits.
+          </p>
+          <a
+            href="/apply"
+            class="inline-flex items-center justify-center gap-2 rounded-sm bg-clay px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-clay-deep"
+          >
+            Apply for a Fit Call
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById('sticky-cta-bar');
+    if (!bar) return;
+    const trigger = document.querySelector('[data-sticky-trigger]');
+    if (!trigger || !('IntersectionObserver' in window)) {
+      bar.dataset.visible = 'true';
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          bar.dataset.visible = e.isIntersecting || e.boundingClientRect.top < 0 ? 'true' : 'false';
+        });
+      },
+      { rootMargin: '0px 0px -50% 0px' }
+    );
+    io.observe(trigger);
+  })();
+</script>

@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OfferStackItem from '../components/OfferStackItem.astro';
+import FitColumn from '../components/FitColumn.astro';
+import { offerStack } from '../content/offer-stack.ts';
+
+const fitGood = [
+  'You already have an audience that trusts you.',
+  'You can describe a niche, problem space, or worldview your audience came for.',
+  'You want monetisation, not another six-month project to manage.',
+  'You are open to AI doing the production work if the operator directs it well.',
+  'You want a partner whose incentives are aligned with what the product actually makes.',
+];
+const fitNot = [
+  'You are still building the audience itself.',
+  'You want a course launch playbook copied from someone else.',
+  'You want every decision made for you with zero involvement.',
+  'You believe AI execution will dilute your brand no matter how it is directed.',
+  'You expect to pay a flat fee for activity, not share upside on the product.',
+];
+
+const economics = [
+  {
+    title: 'Aligned, not extractive',
+    body: 'We participate because we believe in the product. If it does not sell, we do not earn. That is the point of partnership economics.',
+  },
+  {
+    title: 'No bloated retainer',
+    body: 'No monthly invoice for activity that may or may not move the business. The work happens because the product is on the line.',
+  },
+  {
+    title: 'Transparent on the call',
+    body: 'Specific structures vary by engagement: pure revenue share, small fixed engagement plus revenue share, or pilot structure. We explain ours clearly on the Fit Call.',
+  },
+];
+
+const expectations = [
+  { label: 'Engagement length', value: '6–10 weeks active' },
+  { label: 'Creator time commitment', value: '2–4 hrs/week typical' },
+  { label: 'AI execution share', value: '~80% of production' },
+  { label: 'Number of cohort spots', value: 'Selective, by application' },
+];
+---
+
+<Base
+  title="The Offer · Delight Digital"
+  description="What is included in a Delight Digital partnership, how the economics work, and who it is for. A creator monetisation partnership, not a service retainer."
+>
+  <!-- HERO -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 pt-20 pb-20 md:px-10 md:pt-28 md:pb-24">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-8">
+          <div class="flex items-center gap-3 text-ink-soft reveal">
+            <span class="index-tag">The offer</span>
+            <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+            <span class="eyebrow">A creator monetisation partnership</span>
+          </div>
+          <h1
+            class="mt-7 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.6rem] reveal"
+          >
+            What you actually get when you sign on.
+          </h1>
+          <p class="mt-7 max-w-2xl text-lg leading-snug text-ink-soft reveal">
+            Delight Digital is structured as a partnership, not a service contract. You are not
+            paying for activity. You are sharing upside on a product that gets shipped because the
+            opportunity was real.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4 reveal">
+            <CtaButton href="/apply" variant="primary" size="lg">
+              Apply for a Fit Call
+            </CtaButton>
+            <CtaButton href="/how-it-works" variant="quiet" size="lg">
+              See how it works
+            </CtaButton>
+          </div>
+        </div>
+
+        <aside class="col-span-12 self-start lg:col-span-4 lg:pl-4">
+          <div class="border border-hairline-strong p-7 reveal">
+            <p class="eyebrow text-clay-deep">Engagement at a glance</p>
+            <dl class="mt-5 divide-y divide-hairline">
+              {
+                expectations.map((row) => (
+                  <div class="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                    <dt class="text-sm text-ink-soft">{row.label}</dt>
+                    <dd class="text-right font-mono text-xs font-medium tracking-tight text-ink">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER STACK -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="01 / 04"
+        eyebrow="What is included"
+        title="The partnership stack."
+        subtitle="Each item below is part of the engagement. Not an upsell, not a deliverable list to pad an invoice."
+      />
+      <div class="mt-14 divide-y divide-hairline border-y border-hairline">
+        {
+          offerStack.map((item, i) => (
+            <OfferStackItem
+              index={String(i + 1).padStart(2, '0')}
+              title={item.title}
+            >
+              {item.detail}
+            </OfferStackItem>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ECONOMICS -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="02 / 04"
+        eyebrow="Partnership economics"
+        title="Why the structure looks the way it does."
+      />
+      <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          economics.map((row, i) => (
+            <article class="reveal border border-hairline bg-paper p-7 md:p-8">
+              <span class="index-tag">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-5 text-xl font-medium tracking-tight text-ink md:text-[1.35rem]">
+                {row.title}
+              </h3>
+              <p class="mt-3 text-[0.97rem] leading-relaxed text-ink-soft">{row.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section class="border-b border-hairline bg-paper-deep/40">
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <SectionHeading
+        index="03 / 04"
+        eyebrow="Fit"
+        title="Who this is built for."
+        subtitle="If most of the left column is true, the Fit Call is worth booking. If most of the right column is true, it is not."
+      />
+      <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <FitColumn variant="fit" title="Built for" items={fitGood} />
+        <FitColumn variant="not" title="Not for" items={fitNot} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="mx-auto max-w-[88rem] px-6 py-28 md:px-10 md:py-32">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 lg:col-span-8">
+          <span class="index-tag">04 / 04</span>
+          <h2
+            class="mt-5 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3rem] reveal"
+          >
+            If this reads like the right shape, the next step is a Fit Call.
+          </h2>
+          <p class="mt-7 max-w-xl text-lg leading-snug text-ink-soft reveal">
+            We will look at your audience, your current monetisation, and whether the opportunity
+            is real. If it is, we map the next step together. If it is not, we tell you that too.
+          </p>
+          <div class="mt-9 reveal">
+            <CtaButton href="/apply" variant="primary" size="lg">
+              Apply for a Delight Digital Fit Call
+            </CtaButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

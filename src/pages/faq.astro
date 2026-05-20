@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from '../components/CtaButton.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { faqs } from '../content/faqs.ts';
+
+// Group FAQs into categories for the page. Categories map by content topic.
+const categories = [
+  {
+    label: 'The model',
+    eyebrow: 'How this is structured',
+    matchers: ['Shadow Operator', 'service or a partnership', 'AI actually do', 'Synthesise', 'How do you get paid'],
+  },
+  {
+    label: 'Your situation',
+    eyebrow: 'Fit and audience',
+    matchers: ['massive audience', 'never sold', 'broad or unconventional', 'smaller niche', 'do not know what product', 'just for course'],
+  },
+  {
+    label: 'How we work together',
+    eyebrow: 'Involvement and execution',
+    matchers: ['How involved', 'kinds of products', 'How do you decide', 'get started'],
+  },
+];
+
+const grouped = categories.map((cat) => ({
+  ...cat,
+  rows: faqs.filter((f) => cat.matchers.some((m) => f.question.toLowerCase().includes(m.toLowerCase()))),
+}));
+
+// Anything that didn't get matched lands here, so nothing is dropped.
+const matchedQuestions = new Set(grouped.flatMap((g) => g.rows.map((r) => r.question)));
+const remainder = faqs.filter((f) => !matchedQuestions.has(f.question));
+if (remainder.length > 0) {
+  grouped.push({
+    label: 'Other',
+    eyebrow: 'Anything else',
+    matchers: [],
+    rows: remainder,
+  });
+}
+---
+
+<Base
+  title="FAQ · Delight Digital"
+  description="The model, your situation, how we work together. Practical answers to questions creators ask before booking a Fit Call."
+>
+  <!-- HERO -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-[88rem] px-6 pt-20 pb-16 md:px-10 md:pt-28 md:pb-20">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 text-ink-soft reveal">
+          <span class="index-tag">FAQ</span>
+          <span class="block h-px w-8 bg-hairline-strong" aria-hidden="true"></span>
+          <span class="eyebrow">Practical answers</span>
+        </div>
+        <h1
+          class="mt-7 text-4xl font-light leading-tight tracking-tightest text-ink md:text-[3.4rem] reveal"
+        >
+          Practical answers, written plainly.
+        </h1>
+        <p class="mt-7 text-lg leading-snug text-ink-soft reveal">
+          Grouped by what creators actually ask before saying yes. If something below is not
+          covered, raise it on the Fit Call.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQS BY GROUP -->
+  {
+    grouped.map((group, gi) => (
+      <section class:list={['border-b border-hairline', gi % 2 === 0 ? 'bg-paper-deep/40' : '']}>
+        <div class="mx-auto max-w-[88rem] px-6 py-20 md:px-10 md:py-24">
+          <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-4">
+              <span class="index-tag">{String(gi + 1).padStart(2, '0')}</span>
+              <p class="mt-3 eyebrow text-clay-deep">{group.eyebrow}</p>
+              <h2 class="mt-3 text-2xl font-medium tracking-tight text-ink md:text-3xl">
+                {group.label}
+              </h2>
+            </div>
+            <div class="col-span-12 border-t border-hairline lg:col-span-8">
+              {group.rows.map((faq, i) => (
+                <FaqItem
+                  index={String(i + 1).padStart(2, '0')}
+                  question={faq.question}
+                >
+                  <p>{faq.answer}</p>
+                </FaqItem>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <!-- CTA -->
+  <section>
+    <div class="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-28">
+      <div class="max-w-3xl">
+        <h2
+          class="text-3xl font-light leading-tight tracking-tightest text-ink md:text-[2.6rem] reveal"
+        >
+          Anything still unclear gets covered on the Fit Call.
+        </h2>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft reveal">
+          Specific audiences raise specific questions, and we would rather answer them once for
+          you than guess at them in writing.
+        </p>
+        <div class="mt-8 reveal">
+          <CtaButton href="/apply" variant="primary" size="lg">
+            Apply for a Fit Call
+          </CtaButton>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

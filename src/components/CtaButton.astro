@@ -1,0 +1,42 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'quiet';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'md', class: extraClass = '' } = Astro.props;
+
+const base =
+  'group inline-flex items-center gap-2.5 rounded-sm font-medium tracking-tight transition-[transform,background,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform';
+
+const variantClass = {
+  primary:
+    'bg-clay text-paper shadow-[0_1px_0_oklch(40%_0.12_38)] hover:bg-clay-deep hover:-translate-y-px',
+  secondary:
+    'bg-ink text-paper hover:bg-clay-deep hover:-translate-y-px',
+  quiet:
+    'border border-hairline-strong text-ink hover:bg-paper-shade hover:border-ink',
+}[variant];
+
+const sizeClass = {
+  md: 'px-5 py-3 text-sm',
+  lg: 'px-7 py-4 text-base',
+}[size];
+---
+
+<a href={href} class:list={[base, variantClass, sizeClass, extraClass]}>
+  <slot />
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 13 13"
+    fill="none"
+    aria-hidden="true"
+    class="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+  >
+    <path d="M2 6.5h9m0 0L7.5 3m3.5 3.5L7.5 10" stroke="currentColor" stroke-linecap="square"
+    ></path>
+  </svg>
+</a>

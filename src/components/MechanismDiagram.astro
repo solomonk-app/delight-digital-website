@@ -1,0 +1,404 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: extraClass = '' } = Astro.props;
+---
+
+<figure
+  class:list={[
+    'relative w-full select-none',
+    extraClass,
+  ]}
+  aria-label="Delight Digital mechanism: creator audience flows through the operator and AI layer into shipped digital products and shared revenue."
+>
+  <svg
+    viewBox="0 0 720 460"
+    role="img"
+    xmlns="http://www.w3.org/2000/svg"
+    class="block h-auto w-full"
+    style="overflow: visible;"
+  >
+    <defs>
+      <!-- Subtle dotted grid -->
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="0.5" cy="0.5" r="0.45" fill="oklch(74% 0.005 60)" opacity="0.45"></circle>
+      </pattern>
+
+      <!-- Arrowhead — flat triangle, no fill bloat -->
+      <marker
+        id="arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 L2,5 z" fill="oklch(22% 0.005 60)"></path>
+      </marker>
+
+      <!-- Small tick / crosshair for node corners -->
+      <marker
+        id="tick"
+        viewBox="0 0 6 6"
+        refX="3"
+        refY="3"
+        markerWidth="6"
+        markerHeight="6"
+      >
+        <line x1="0" y1="3" x2="6" y2="3" stroke="oklch(22% 0.005 60)" stroke-width="1"></line>
+        <line x1="3" y1="0" x2="3" y2="6" stroke="oklch(22% 0.005 60)" stroke-width="1"></line>
+      </marker>
+    </defs>
+
+    <!-- Page background grid -->
+    <rect x="0" y="20" width="720" height="420" fill="url(#grid)"></rect>
+
+    <!-- Outer frame (paper edge) -->
+    <rect
+      x="0.5"
+      y="20.5"
+      width="719"
+      height="419"
+      fill="none"
+      stroke="oklch(86% 0.005 60)"
+      stroke-width="1"
+    ></rect>
+
+    <!-- Corner registration marks -->
+    <g stroke="oklch(22% 0.005 60)" stroke-width="1">
+      <line x1="0" y1="32" x2="14" y2="32"></line>
+      <line x1="12" y1="20" x2="12" y2="34"></line>
+      <line x1="706" y1="32" x2="720" y2="32"></line>
+      <line x1="708" y1="20" x2="708" y2="34"></line>
+      <line x1="0" y1="428" x2="14" y2="428"></line>
+      <line x1="12" y1="426" x2="12" y2="440"></line>
+      <line x1="706" y1="428" x2="720" y2="428"></line>
+      <line x1="708" y1="426" x2="708" y2="440"></line>
+    </g>
+
+    <!-- Page coordinate labels (monospace) -->
+    <text
+      x="20"
+      y="14"
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(62% 0.005 60)"
+      letter-spacing="0.06em"
+    >
+      MECHANISM · v1 · 0,0
+    </text>
+    <text
+      x="700"
+      y="14"
+      text-anchor="end"
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(62% 0.005 60)"
+      letter-spacing="0.06em"
+    >
+      720 × 440
+    </text>
+
+    <!-- Connector lines -->
+    <g stroke="oklch(22% 0.005 60)" stroke-width="1" fill="none">
+      <line x1="200" y1="220" x2="260" y2="220" marker-end="url(#arrow)"></line>
+      <line x1="460" y1="220" x2="520" y2="220" marker-end="url(#arrow)"></line>
+    </g>
+
+    <!-- Connector tick labels -->
+    <g
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(42% 0.005 60)"
+      letter-spacing="0.08em"
+      text-anchor="middle"
+    >
+      <text x="230" y="210">SIGNAL</text>
+      <text x="490" y="210">SHIPPED</text>
+    </g>
+
+    <!-- NODE 01: YOU (audience trust) -->
+    <g>
+      <rect
+        x="40"
+        y="160"
+        width="160"
+        height="120"
+        fill="oklch(98.2% 0.005 75)"
+        stroke="oklch(22% 0.005 60)"
+        stroke-width="1"
+      ></rect>
+      <text
+        x="50"
+        y="178"
+        font-family="JetBrains Mono, monospace"
+        font-size="10"
+        font-weight="500"
+        fill="oklch(42% 0.005 60)"
+        letter-spacing="0.08em"
+      >
+        01
+      </text>
+      <text
+        x="120"
+        y="218"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="18"
+        font-weight="500"
+        fill="oklch(22% 0.005 60)"
+        letter-spacing="-0.012em"
+      >
+        You
+      </text>
+      <text
+        x="120"
+        y="243"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        Audience trust
+      </text>
+      <text
+        x="120"
+        y="259"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        + niche signal
+      </text>
+    </g>
+
+    <!-- NODE 02: OPERATOR + AI (the middle layer, clay-accented) -->
+    <g>
+      <rect
+        x="260"
+        y="100"
+        width="200"
+        height="240"
+        fill="oklch(94% 0.025 40)"
+        stroke="oklch(50% 0.13 38)"
+        stroke-width="1.25"
+      ></rect>
+      <!-- Internal divider between Operator and AI -->
+      <line
+        x1="260"
+        y1="220"
+        x2="460"
+        y2="220"
+        stroke="oklch(50% 0.13 38)"
+        stroke-width="0.75"
+        stroke-dasharray="2,3"
+      ></line>
+
+      <!-- Index + label for the whole node -->
+      <text
+        x="270"
+        y="118"
+        font-family="JetBrains Mono, monospace"
+        font-size="10"
+        font-weight="500"
+        fill="oklch(50% 0.13 38)"
+        letter-spacing="0.08em"
+      >
+        02 · THE STUDIO
+      </text>
+
+      <!-- Top half: Delight Digital (the public brand) -->
+      <text
+        x="360"
+        y="158"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="20"
+        font-weight="500"
+        fill="oklch(22% 0.005 60)"
+        letter-spacing="-0.014em"
+      >
+        Delight Digital
+      </text>
+      <text
+        x="360"
+        y="182"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        Strategy · validation · shape
+      </text>
+      <text
+        x="360"
+        y="198"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        Shadow Operator method
+      </text>
+
+      <!-- Bottom half: Synthesise AI -->
+      <text
+        x="360"
+        y="258"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="18"
+        font-weight="500"
+        fill="oklch(22% 0.005 60)"
+        letter-spacing="-0.012em"
+      >
+        Synthesise AI
+      </text>
+      <text
+        x="360"
+        y="282"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        10 tailored product ideas,
+      </text>
+      <text
+        x="360"
+        y="298"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        validated for demand + fit
+      </text>
+
+      <!-- Corner crosshairs on this node — the accented one -->
+      <g stroke="oklch(50% 0.13 38)" stroke-width="1">
+        <line x1="257" y1="100" x2="263" y2="100"></line>
+        <line x1="260" y1="97" x2="260" y2="103"></line>
+        <line x1="457" y1="100" x2="463" y2="100"></line>
+        <line x1="460" y1="97" x2="460" y2="103"></line>
+        <line x1="257" y1="340" x2="263" y2="340"></line>
+        <line x1="260" y1="337" x2="260" y2="343"></line>
+        <line x1="457" y1="340" x2="463" y2="340"></line>
+        <line x1="460" y1="337" x2="460" y2="343"></line>
+      </g>
+    </g>
+
+    <!-- NODE 03: OUTCOME -->
+    <g>
+      <rect
+        x="520"
+        y="160"
+        width="160"
+        height="120"
+        fill="oklch(98.2% 0.005 75)"
+        stroke="oklch(22% 0.005 60)"
+        stroke-width="1"
+      ></rect>
+      <text
+        x="530"
+        y="178"
+        font-family="JetBrains Mono, monospace"
+        font-size="10"
+        font-weight="500"
+        fill="oklch(42% 0.005 60)"
+        letter-spacing="0.08em"
+      >
+        03
+      </text>
+      <text
+        x="600"
+        y="218"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="18"
+        font-weight="500"
+        fill="oklch(22% 0.005 60)"
+        letter-spacing="-0.012em"
+      >
+        Outcome
+      </text>
+      <text
+        x="600"
+        y="243"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        Validated product
+      </text>
+      <text
+        x="600"
+        y="259"
+        text-anchor="middle"
+        font-family="General Sans, sans-serif"
+        font-size="11.5"
+        fill="oklch(42% 0.005 60)"
+      >
+        + shared revenue
+      </text>
+    </g>
+
+    <!-- Dimension line at bottom -->
+    <g stroke="oklch(62% 0.005 60)" stroke-width="0.75">
+      <line x1="40" y1="380" x2="680" y2="380"></line>
+      <line x1="40" y1="376" x2="40" y2="384"></line>
+      <line x1="200" y1="376" x2="200" y2="384"></line>
+      <line x1="260" y1="376" x2="260" y2="384"></line>
+      <line x1="460" y1="376" x2="460" y2="384"></line>
+      <line x1="520" y1="376" x2="520" y2="384"></line>
+      <line x1="680" y1="376" x2="680" y2="384"></line>
+    </g>
+    <g
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(62% 0.005 60)"
+      letter-spacing="0.08em"
+      text-anchor="middle"
+    >
+      <text x="120" y="400">CREATOR</text>
+      <text x="360" y="400">OPERATOR + AI</text>
+      <text x="600" y="400">REVENUE</text>
+    </g>
+
+    <!-- Leader callout: pointing from "Synthesise AI" out to the right margin -->
+    <g stroke="oklch(50% 0.13 38)" stroke-width="0.75" fill="none">
+      <line x1="460" y1="270" x2="496" y2="270"></line>
+      <line x1="496" y1="270" x2="496" y2="430"></line>
+    </g>
+    <text
+      x="500"
+      y="426"
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(50% 0.13 38)"
+      letter-spacing="0.08em"
+    >
+      validate · before · build
+    </text>
+
+    <!-- Leader callout on top of YOU node -->
+    <g stroke="oklch(42% 0.005 60)" stroke-width="0.75" fill="none">
+      <line x1="60" y1="160" x2="60" y2="130"></line>
+      <line x1="60" y1="130" x2="100" y2="130"></line>
+    </g>
+    <text
+      x="105"
+      y="133"
+      font-family="JetBrains Mono, monospace"
+      font-size="9"
+      fill="oklch(42% 0.005 60)"
+      letter-spacing="0.08em"
+    >
+      already shipped
+    </text>
+  </svg>
+</figure>

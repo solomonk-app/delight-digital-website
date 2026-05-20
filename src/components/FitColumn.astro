@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant: 'fit' | 'not';
+  title: string;
+  items: string[];
+}
+const { variant, title, items } = Astro.props;
+const isFit = variant === 'fit';
+---
+
+<div
+  class:list={[
+    'reveal flex flex-col gap-5 border p-7 md:p-8',
+    isFit
+      ? 'border-clay-deep/30 bg-clay-tint/40'
+      : 'border-hairline bg-paper-deep/50',
+  ]}
+>
+  <header class="flex items-center gap-3">
+    <span
+      class:list={[
+        'flex h-7 w-7 items-center justify-center rounded-sm font-mono text-xs',
+        isFit ? 'bg-clay text-paper' : 'bg-ink text-paper',
+      ]}
+      aria-hidden="true">{isFit ? '✓' : '×'}</span
+    >
+    <h3 class="text-lg font-medium tracking-tight">{title}</h3>
+  </header>
+  <ul class="space-y-3 text-[0.97rem] leading-snug text-ink">
+    {
+      items.map((item) => (
+        <li class="flex gap-3">
+          <span
+            class:list={[
+              'mt-2 h-px w-3 shrink-0',
+              isFit ? 'bg-clay' : 'bg-ink-faint',
+            ]}
+            aria-hidden="true"
+          />
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
