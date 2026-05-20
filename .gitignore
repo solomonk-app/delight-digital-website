@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # Playwright screenshot output (18MB+, regenerable via scripts/)
 screenshots/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
